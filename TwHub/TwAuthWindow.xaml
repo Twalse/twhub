@@ -1,0 +1,42 @@
+<Window x:Class="TwHub.TwAuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TwAuth Module" Height="600" Width="400"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="ToolWindow"
+        Background="#121212">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="⚙" Width="40" Height="40" Background="#1F1F1F" Foreground="White" BorderThickness="0" FontSize="20" Grid.Column="0" Click="Settings_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="20"/></Style></Button.Resources>
+            </Button>
+
+            <TextBlock Text="Authenticator" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
+
+            <Button Content="+" Width="40" Height="40" Background="#1F1F1F" Foreground="White" BorderThickness="0" FontSize="24" Grid.Column="2" Click="AddAccount_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="20"/></Style></Button.Resources>
+            </Button>
+        </Grid>
+
+        <!-- Progress bar -->
+        <ProgressBar x:Name="TimeProgressBar" Grid.Row="1" Height="4" Maximum="30" Value="30" Foreground="#5865F2" Background="#1F1F1F" Margin="0,0,0,10" BorderThickness="0"/>
+
+        <!-- Accounts List -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="AccountsListPanel"/>
+        </ScrollViewer>
+    </Grid>
+</Window>

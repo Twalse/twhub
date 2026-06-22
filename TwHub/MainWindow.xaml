@@ -1,0 +1,208 @@
+<Window x:Class="TwHub.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TwHub"
+        mc:Ignorable="d"
+        Title="TwHub" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseDown="Window_MouseDown">
+
+    <Window.Resources>
+        <!-- Resource dictionary for standard control styling -->
+        <Style TargetType="Border" x:Key="GlassBorder">
+            <Setter Property="Background" Value="#99111214"/>
+            <Setter Property="BorderBrush" Value="#33FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.5" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="AppIconStyle">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="IconBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.1" Duration="0:0:0.2"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.1" Duration="0:0:0.2"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" x:Key="ActionButtonStyle">
+            <Setter Property="Background" Value="#5865F2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,10"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#4752C4"/>
+                                <Setter TargetName="BtnBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="15" Color="#5865F2" ShadowDepth="0" Opacity="0.8"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Style="{StaticResource GlassBorder}" Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid>
+            <!-- Title Bar -->
+            <Grid VerticalAlignment="Top" Height="40" Background="Transparent">
+                <TextBlock Text="TwHub" Foreground="White" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" Margin="20,0,0,0"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,10,0">
+                    <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="White" Content="⚙" FontSize="20" Click="SettingsBtn_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="15">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="White" Content="—" FontSize="16" Click="MinimizeBtn_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="15">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#FF5555" Content="✕" FontSize="16" Click="CloseBtn_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="15">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Main Content Area -->
+            <Grid Margin="20,50,20,120">
+                <!-- Placeholder for Settings -->
+                <Grid x:Name="SettingsPanel" Visibility="Collapsed" Panel.ZIndex="10">
+                    <Border Background="#D9111214" CornerRadius="15" Padding="30">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+                            <TextBlock x:Name="SettingsTitle" Text="Настройки" FontSize="24" FontWeight="Bold" Foreground="White" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+                            <TextBlock x:Name="LanguageLabel" Text="Язык (Language):" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="LanguageCombo" Height="35" Margin="0,0,0,15" SelectionChanged="LanguageCombo_SelectionChanged">
+                                <ComboBoxItem Content="Русский (RU)" IsSelected="True" Tag="RU"/>
+                                <ComboBoxItem Content="English (EN)" Tag="EN"/>
+                            </ComboBox>
+
+                            <TextBlock x:Name="ThemeLabel" Text="Тема оформления:" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="ThemeCombo" Height="35" Margin="0,0,0,25" SelectionChanged="ThemeCombo_SelectionChanged">
+                                <ComboBoxItem Content="LiquidGlass (Dark)" IsSelected="True" Tag="Dark"/>
+                                <ComboBoxItem Content="LiquidGlass (Light)" Tag="Light"/>
+                            </ComboBox>
+
+                            <Button x:Name="SettingsCloseBtn" Content="ЗАКРЫТЬ" Style="{StaticResource ActionButtonStyle}" Click="SettingsCloseBtn_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Program Info Area -->
+                <Grid x:Name="ProgramInfoPanel" Visibility="Hidden">
+                    <Border Background="#66111214" CornerRadius="15" Padding="30">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Width="120" Height="120" Background="#33FFFFFF" CornerRadius="15" Grid.Column="0" Margin="0,0,30,0">
+                                <TextBlock x:Name="SelectedProgramIcon" Text="🔧" FontSize="60" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="ProgramTitle" Text="Program Name" FontSize="32" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                                <TextBlock x:Name="ProgramDescription" Text="Program Description goes here. It provides details about what the app does." FontSize="16" Foreground="#D0D0D0" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                                <Button x:Name="LaunchBtn" Content="ЗАПУСТИТЬ" HorizontalAlignment="Left" Style="{StaticResource ActionButtonStyle}" Click="LaunchBtn_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- Bottom Dock (App Selection) -->
+            <Border VerticalAlignment="Bottom" Height="100" Margin="20,0,20,20" Background="#4D111214" CornerRadius="20" BorderBrush="#33FFFFFF" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- App 1: TwAuth -->
+                    <Button x:Name="App1Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="TwAuth">
+                        <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
+                            <TextBlock Text="🔐" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+
+                    <!-- App 2: TwZapret -->
+                    <Button x:Name="App2Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="TwZapret">
+                        <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
+                            <TextBlock Text="🛡️" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
