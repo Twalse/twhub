@@ -38,6 +38,7 @@ namespace TwHub
         {
             SettingsPanel.Visibility = Visibility.Visible;
             ProgramInfoPanel.Visibility = Visibility.Collapsed;
+            WelcomePanel.Visibility = Visibility.Collapsed;
         }
 
         private void SettingsCloseBtn_Click(object sender, RoutedEventArgs e)
@@ -45,6 +46,8 @@ namespace TwHub
             SettingsPanel.Visibility = Visibility.Collapsed;
             if (!string.IsNullOrEmpty(_selectedApp))
                 ProgramInfoPanel.Visibility = Visibility.Visible;
+            else
+                WelcomePanel.Visibility = Visibility.Visible;
         }
 
         private void AppSelect_Click(object sender, RoutedEventArgs e)
@@ -54,6 +57,9 @@ namespace TwHub
                 // Reset borders
                 App1Btn.BorderBrush = System.Windows.Media.Brushes.Transparent;
                 App2Btn.BorderBrush = System.Windows.Media.Brushes.Transparent;
+                App3Btn.BorderBrush = System.Windows.Media.Brushes.Transparent;
+                App4Btn.BorderBrush = System.Windows.Media.Brushes.Transparent;
+                App5Btn.BorderBrush = System.Windows.Media.Brushes.Transparent;
 
                 // Highlight selected
                 btn.BorderBrush = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#5865F2"));
@@ -62,6 +68,7 @@ namespace TwHub
                 UpdateProgramInfo();
 
                 SettingsPanel.Visibility = Visibility.Collapsed;
+                WelcomePanel.Visibility = Visibility.Collapsed;
                 ProgramInfoPanel.Visibility = Visibility.Visible;
             }
         }
@@ -86,6 +93,33 @@ namespace TwHub
                     : "A program to bypass blocks by Roskomnadzor.";
                 LaunchBtn.Content = _currentLang == "RU" ? "ЗАПУСТИТЬ" : "LAUNCH";
             }
+            else if (_selectedApp == "Exif")
+            {
+                SelectedProgramIcon.Text = "📷";
+                ProgramTitle.Text = "EXIFANALIZATOR";
+                ProgramDescription.Text = _currentLang == "RU"
+                    ? "Утилита для чтения метаданных и EXIF из изображений."
+                    : "Utility to read metadata and EXIF data from images.";
+                LaunchBtn.Content = _currentLang == "RU" ? "ЗАПУСТИТЬ" : "LAUNCH";
+            }
+            else if (_selectedApp == "Clock")
+            {
+                SelectedProgramIcon.Text = "⏰";
+                ProgramTitle.Text = "TwClock";
+                ProgramDescription.Text = _currentLang == "RU"
+                    ? "Простые часы с таймером и секундомером."
+                    : "Simple clock with a timer and stopwatch.";
+                LaunchBtn.Content = _currentLang == "RU" ? "ЗАПУСТИТЬ" : "LAUNCH";
+            }
+            else if (_selectedApp == "TwClick")
+            {
+                SelectedProgramIcon.Text = "🖱️";
+                ProgramTitle.Text = "TwClick";
+                ProgramDescription.Text = _currentLang == "RU"
+                    ? "Автокликер для автоматизации нажатий мыши."
+                    : "Auto-clicker for mouse click automation.";
+                LaunchBtn.Content = _currentLang == "RU" ? "ЗАПУСТИТЬ" : "LAUNCH";
+            }
         }
 
         private void LaunchBtn_Click(object sender, RoutedEventArgs e)
@@ -99,6 +133,21 @@ namespace TwHub
             {
                 TwAuthWindow twAuthWindow = new TwAuthWindow();
                 twAuthWindow.Show();
+            }
+            else if (_selectedApp == "Exif")
+            {
+                ExifWindow exifWin = new ExifWindow();
+                exifWin.Show();
+            }
+            else if (_selectedApp == "Clock")
+            {
+                ClockWindow clockWin = new ClockWindow();
+                clockWin.Show();
+            }
+            else if (_selectedApp == "TwClick")
+            {
+                TwClickWindow clickWin = new TwClickWindow();
+                clickWin.Show();
             }
         }
 

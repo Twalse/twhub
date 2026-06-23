@@ -164,6 +164,14 @@
                     </Border>
                 </Grid>
 
+                <!-- Welcome Screen -->
+                <Grid x:Name="WelcomePanel" Visibility="Visible">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Добро пожаловать в TwHub!" FontSize="36" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock Text="Выберите программу на панели ниже для начала работы." FontSize="18" Foreground="#A0A0A0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
                 <!-- Program Info Area -->
                 <Grid x:Name="ProgramInfoPanel" Visibility="Hidden">
                     <Border Background="#66111214" CornerRadius="15" Padding="30">
@@ -202,6 +210,27 @@
                     <Button x:Name="App2Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="TwZapret">
                         <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
                             <TextBlock Text="🛡️" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+
+                    <!-- App 3: ExifAnalizator -->
+                    <Button x:Name="App3Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="Exif">
+                        <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
+                            <TextBlock Text="📷" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+
+                    <!-- App 4: Clock -->
+                    <Button x:Name="App4Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="Clock">
+                        <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
+                            <TextBlock Text="⏰" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Button>
+
+                    <!-- App 5: TwClick -->
+                    <Button x:Name="App5Btn" Style="{StaticResource AppIconStyle}" Click="AppSelect_Click" Tag="TwClick">
+                        <Border Background="#2C2F33" CornerRadius="15" Width="76" Height="76">
+                            <TextBlock Text="🖱️" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </Button>
                 </StackPanel>
