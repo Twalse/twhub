@@ -24,7 +24,7 @@
                 <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="20"/></Style></Button.Resources>
             </Button>
 
-            <TextBlock Text="Authenticator" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
+            <TextBlock x:Name="TitleBlock" Text="Authenticator" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
 
             <Button Content="+" Width="40" Height="40" Background="#1F1F1F" Foreground="White" BorderThickness="0" FontSize="24" Grid.Column="2" Click="AddAccount_Click">
                 <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="20"/></Style></Button.Resources>

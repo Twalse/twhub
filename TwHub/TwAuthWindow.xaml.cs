@@ -16,17 +16,63 @@ namespace TwHub
         private DispatcherTimer _timer;
         private Dictionary<string, string> _accounts = new Dictionary<string, string>();
         private string _dataPath = "twauth_data.json";
+        private string _pinFile = "twauth_pin.txt";
+
+        public string CurrentLanguage { get; private set; } = "EN";
 
         public TwAuthWindow()
         {
             InitializeComponent();
-            LoadAccounts();
-            RenderAccounts();
+
+            this.Loaded += TwAuthWindow_Loaded;
+            this.Closed += (s, e) => { if (_timer != null) _timer.Stop(); };
 
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromMilliseconds(100);
             _timer.Tick += Timer_Tick;
             _timer.Start();
+        }
+
+        private void TwAuthWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (!CheckPin())
+            {
+                this.Close();
+                return;
+            }
+
+            LoadAccounts();
+            RenderAccounts();
+        }
+
+        private bool CheckPin()
+        {
+            if (File.Exists(_pinFile))
+            {
+                string currentPin = File.ReadAllText(_pinFile);
+                ResetPinWindow pinWin = new ResetPinWindow();
+                pinWin.CurrentPin = currentPin;
+                pinWin.Title = "Enter PIN";
+                pinWin.Owner = this;
+                if (pinWin.ShowDialog() != true)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public void UpdateLanguage(string lang)
+        {
+            CurrentLanguage = lang;
+            if (lang == "RU")
+            {
+                TitleBlock.Text = "Аутентификатор";
+            }
+            else
+            {
+                TitleBlock.Text = "Authenticator";
+            }
         }
 
         private void LoadAccounts()
@@ -159,7 +205,7 @@ namespace TwHub
                     var totp = new Totp(base32Bytes);
                     string code = totp.ComputeTotp();
                     System.Windows.Clipboard.SetText(code);
-                    System.Windows.MessageBox.Show("Скопировано!");
+                    System.Windows.MessageBox.Show(CurrentLanguage == "RU" ? "Скопировано!" : "Copied!");
                 }
                 catch { }
             }
@@ -170,7 +216,10 @@ namespace TwHub
             if (sender is System.Windows.Controls.Button btn && btn.Tag != null)
             {
                 string accountName = btn.Tag.ToString() ?? "";
-                var result = System.Windows.MessageBox.Show($"Удалить аккаунт {accountName}?", "TwAuth", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
+                string title = CurrentLanguage == "RU" ? "Удалить аккаунт" : "Delete account";
+                string msg = CurrentLanguage == "RU" ? $"Удалить аккаунт {accountName}?" : $"Delete account {accountName}?";
+
+                var result = System.Windows.MessageBox.Show(msg, title, System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
                 if (result == System.Windows.MessageBoxResult.Yes)
                 {
                     _accounts.Remove(accountName);
@@ -194,7 +243,15 @@ namespace TwHub
 
         private void Settings_Click(object sender, RoutedEventArgs e)
         {
-            System.Windows.MessageBox.Show("Настройки TwAuth.\nЗдесь можно стереть все коды.", "Настройки", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            var settingsWin = new TwAuthSettingsWindow(this);
+            settingsWin.Owner = this;
+            settingsWin.ShowDialog();
+            if (settingsWin.ErasedCodes)
+            {
+                _accounts.Clear();
+                SaveAccounts();
+                RenderAccounts();
+            }
         }
     }
 }

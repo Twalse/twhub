@@ -154,6 +154,9 @@
                             <ComboBox x:Name="ThemeCombo" Height="35" Margin="0,0,0,25" SelectionChanged="ThemeCombo_SelectionChanged">
                                 <ComboBoxItem Content="LiquidGlass (Dark)" IsSelected="True" Tag="Dark"/>
                                 <ComboBoxItem Content="LiquidGlass (Light)" Tag="Light"/>
+                                <ComboBoxItem Content="LiquidGlass (Purple)" Tag="Purple"/>
+                                <ComboBoxItem Content="LiquidGlass (Dark Green)" Tag="DarkGreen"/>
+                                <ComboBoxItem Content="LiquidGlass (Dark Blue)" Tag="DarkBlue"/>
                             </ComboBox>
 
                             <Button x:Name="SettingsCloseBtn" Content="ЗАКРЫТЬ" Style="{StaticResource ActionButtonStyle}" Click="SettingsCloseBtn_Click"/>

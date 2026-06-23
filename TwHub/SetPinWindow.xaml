@@ -1,0 +1,19 @@
+<Window x:Class="TwHub.SetPinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Set PIN" Height="250" Width="250"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow"
+        Background="#1e1f22">
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <TextBlock Text="PIN 1:" Foreground="White" Margin="0,0,0,5"/>
+        <PasswordBox x:Name="Pin1Input" Background="#1F1F1F" Foreground="White" BorderBrush="#b24dff" Padding="5" Height="30" Margin="0,0,0,15"/>
+
+        <TextBlock Text="PIN 2:" Foreground="White" Margin="0,0,0,5"/>
+        <PasswordBox x:Name="Pin2Input" Background="#1F1F1F" Foreground="White" BorderBrush="#b24dff" Padding="5" Height="30" Margin="0,0,0,20"/>
+
+        <Button Content="OK" Background="#b24dff" Foreground="White" Height="35" Click="OkBtn_Click">
+            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+        </Button>
+    </StackPanel>
+</Window>

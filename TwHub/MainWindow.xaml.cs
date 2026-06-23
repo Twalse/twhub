@@ -150,6 +150,18 @@ namespace TwHub
             {
                 Resources["WindowBackgroundBrush"] = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F2F3F5"));
             }
+            else if (theme == "Purple")
+            {
+                Resources["WindowBackgroundBrush"] = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#2b1136"));
+            }
+            else if (theme == "DarkGreen")
+            {
+                Resources["WindowBackgroundBrush"] = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#0f291e"));
+            }
+            else if (theme == "DarkBlue")
+            {
+                Resources["WindowBackgroundBrush"] = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#0d1b2a"));
+            }
         }
     }
 }

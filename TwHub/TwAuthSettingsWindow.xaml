@@ -1,0 +1,47 @@
+<Window x:Class="TwHub.TwAuthSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Height="500" Width="350"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="ToolWindow"
+        Background="#1e1f22">
+    <Grid Margin="20">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Width="250">
+            <TextBlock Text="Settings" FontSize="24" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <ComboBox x:Name="ThemeCombo" Height="35" Margin="0,0,0,10" Background="#9c32fa" Foreground="White" BorderBrush="Transparent" SelectionChanged="ThemeCombo_SelectionChanged">
+                <ComboBoxItem Content="dark" Tag="dark"/>
+                <ComboBoxItem Content="light" Tag="light"/>
+                <ComboBoxItem Content="green" Tag="green"/>
+                <ComboBoxItem Content="purple" IsSelected="True" Tag="purple"/>
+            </ComboBox>
+
+            <ComboBox x:Name="LanguageCombo" Height="35" Margin="0,0,0,10" Background="#9c32fa" Foreground="White" BorderBrush="Transparent" SelectionChanged="LanguageCombo_SelectionChanged">
+                <ComboBoxItem Content="RU" Tag="RU"/>
+                <ComboBoxItem Content="EN" IsSelected="True" Tag="EN"/>
+            </ComboBox>
+
+            <Button Content="Set PIN" x:Name="SetPinBtn" Height="35" Margin="0,0,0,10" Background="#b24dff" Foreground="White" BorderThickness="0" Click="SetPinBtn_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+            </Button>
+
+            <Button Content="Reset PIN" x:Name="ResetPinBtn" Height="35" Margin="0,0,0,10" Background="#b24dff" Foreground="White" BorderThickness="0" Click="ResetPinBtn_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+            </Button>
+
+            <Button Content="Erase codes" x:Name="EraseCodesBtn" Height="35" Margin="0,0,0,10" Background="#ff0000" Foreground="White" BorderThickness="0" Click="EraseCodesBtn_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+            </Button>
+
+            <Button Content="Share" x:Name="ShareBtn" Height="35" Margin="0,0,0,20" Background="#b24dff" Foreground="White" BorderThickness="0" Click="ShareBtn_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+            </Button>
+
+            <TextBlock Text="Twalse | GitHub" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,20" Cursor="Hand" MouseLeftButtonUp="ShareBtn_Click"/>
+
+            <Button Content="Close" x:Name="CloseBtn" Height="35" Background="#b24dff" Foreground="White" BorderThickness="0" Click="CloseBtn_Click">
+                <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="5"/></Style></Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
